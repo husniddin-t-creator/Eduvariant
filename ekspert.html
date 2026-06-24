@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduVariant - Ekspert Baholash</title>
+
+<link rel="stylesheet" href="css/main.css">
+
+<style>
+
+.form-box{
+
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+}
+
+.form-box input{
+
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:20px;
+    border:1px solid #ddd;
+    border-radius:10px;
+
+}
+
+.form-box button{
+
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="dashboard">
+
+<div class="sidebar">
+
+<h2>🎓 EduVariant</h2>
+
+<ul>
+
+<li onclick="location.href='dashboard.html'">
+🏠 Dashboard
+</li>
+
+<li onclick="location.href='statistika.html'">
+📊 Statistika
+</li>
+
+<li onclick="logout()">
+🚪 Chiqish
+</li>
+
+</ul>
+
+</div>
+
+<div class="content">
+
+<div class="welcome-card">
+
+<h1>👨‍🏫 Ekspert baholash</h1>
+
+<p>Talabaning variativ kompetentligini baholash</p>
+
+</div>
+
+<div class="form-box">
+
+<label>Talaba logini</label>
+<input id="login" type="text">
+
+<label>Ekspert 1 bahosi</label>
+<input id="expert1" type="number" min="0" max="100">
+
+<label>Ekspert 2 bahosi</label>
+<input id="expert2" type="number" min="0" max="100">
+
+<label>Ekspert 3 bahosi</label>
+<input id="expert3" type="number" min="0" max="100">
+
+<button onclick="saveExpert()">
+Saqlash
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbwlCAwi9wvutzDIV0pUDrgyuuvwIzW_EmjFruRZ1mArWq7GkjSNmQAH9jS0bDj821UF/exec";
+
+async function saveExpert(){
+
+    const body = {
+
+        action:"expert",
+
+        login:
+        document.getElementById(
+            "login"
+        ).value,
+
+        expert1:
+        document.getElementById(
+            "expert1"
+        ).value,
+
+        expert2:
+        document.getElementById(
+            "expert2"
+        ).value,
+
+        expert3:
+        document.getElementById(
+            "expert3"
+        ).value
+
+    };
+
+    const response =
+    await fetch(API_URL,{
+
+        method:"POST",
+
+        body:JSON.stringify(body)
+
+    });
+
+    const result =
+    await response.json();
+
+    if(result.success){
+
+        alert(
+            "Baholash saqlandi!"
+        );
+
+    }
+
+}
+
+function logout(){
+
+    localStorage.removeItem(
+        "eduvariant_login"
+    );
+
+    window.location.href =
+    "index.html";
+
+}
+
+</script>
+
+</body>
+</html>

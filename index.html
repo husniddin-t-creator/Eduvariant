@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduVariant - Login</title>
+
+
+<link rel="stylesheet" href="css/main.css">
+
+
+</head>
+<body>
+
+<div class="login-container">
+
+
+<div class="logo">
+    🎓
+</div>
+
+<h1>EduVariant</h1>
+
+<p class="tagline">
+    Ta'lim yo'lingizni ongli tanlang
+</p>
+
+<form id="loginForm">
+
+    <input
+        type="text"
+        id="login"
+        placeholder="Login"
+        required
+    >
+
+    <input
+        type="password"
+        id="parol"
+        placeholder="Parol"
+        required
+    >
+
+    <button type="submit">
+        Kirish
+    </button>
+
+</form>
+
+<a href="register.html" class="register-link">
+    Ro'yxatdan o'tish
+</a>
+
+
+</div>
+
+<script>
+
+const LOGIN_URL =
+"https://script.google.com/macros/s/AKfycbwlCAwi9wvutzDIV0pUDrgyuuvwIzW_EmjFruRZ1mArWq7GkjSNmQAH9jS0bDj821UF/exec";
+
+document
+.getElementById("loginForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const login =
+    document.getElementById("login").value;
+
+    const parol =
+    document.getElementById("parol").value;
+
+    try{
+
+        const response =
+        await fetch(
+            LOGIN_URL +
+            "?action=login" +
+            "&login=" +
+            encodeURIComponent(login) +
+            "&parol=" +
+            encodeURIComponent(parol)
+        );
+
+        const result =
+        await response.json();
+
+        if(result.success){
+
+            localStorage.setItem(
+                "eduvariant_login",
+                login
+            );
+
+            alert("Muvaffaqiyatli kirdingiz!");
+
+            window.location.href =
+            "dashboard.html";
+
+        }else{
+
+            alert(
+                "Login yoki parol noto'g'ri!"
+            );
+
+        }
+
+    }catch(error){
+
+        console.error(error);
+
+        alert(
+            "Server bilan bog'lanishda xatolik!"
+        );
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

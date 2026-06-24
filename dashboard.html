@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduVariant Dashboard</title>
+
+<link rel="stylesheet" href="css/main.css">
+
+</head>
+<body>
+
+<div class="dashboard">
+
+<div class="sidebar">
+
+    <h2>🎓 EduVariant</h2>
+
+    <ul>
+
+        <li>🏠 Dashboard</li>
+
+        <li onclick="openDiagnostics()">
+            📋 Diagnostika
+        </li>
+
+        <li onclick="openLaboratory()">
+    🧩 Variativ laboratoriya
+</li>
+
+        <li>📝 Refleksiya</li>
+
+        <li onclick="location.href='statistika.html'">
+    📊 Statistika
+</li>
+
+        <li onclick="location.href='profile.html'">
+            👤 Profil
+        </li>
+
+        <li onclick="logout()">
+            🚪 Chiqish
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="content">
+
+    <div class="welcome-card">
+
+        <h1 id="welcomeUser">
+            Xush kelibsiz!
+        </h1>
+
+        <p>
+            EduVariant platformasiga muvaffaqiyatli kirdingiz
+        </p>
+
+    </div>
+
+   <div class="cards">
+
+    <div class="card">
+        <h3>VKI</h3>
+        <p id="vkiCard">0%</p>
+    </div>
+
+    <div class="card">
+        <h3>Status</h3>
+        <p>Faol</p>
+    </div>
+
+    <div class="card">
+        <h3>Foydalanuvchi</h3>
+        <p id="loginCard">---</p>
+    </div>
+
+    <div class="card">
+        <h3>Laboratoriya</h3>
+        <p id="labCard">0</p>
+    </div>
+<div class="card expert-card">
+    <h3>👨‍🏫 Ekspert</h3>
+    <p id="expertCard">0</p>
+</div>
+</div>
+
+   <div class="progress-section">
+
+<h2>Komponentlar holati</h2>
+
+<div class="progress-box">
+
+<p>
+Motivatsion:
+<span id="motivatsionValue">0%</span>
+</p>
+
+<div class="bar">
+<div id="motivatsionBar" class="fill"></div>
+</div>
+
+</div>
+
+<div class="progress-box">
+
+<p>
+Kognitiv:
+<span id="kognitivValue">0%</span>
+</p>
+
+<div class="bar">
+<div id="kognitivBar" class="fill"></div>
+</div>
+
+</div>
+
+<div class="progress-box">
+
+<p>
+Operatsion:
+<span id="operatsionValue">0%</span>
+</p>
+
+<div class="bar">
+<div id="operatsionBar" class="fill"></div>
+</div>
+
+</div>
+
+<div class="progress-box">
+
+<p>
+Refleksiv:
+<span id="refleksivValue">0%</span>
+</p>
+
+<div class="bar">
+<div id="refleksivBar" class="fill"></div>
+</div>
+
+</div>
+
+</div>
+
+    <div class="tasks">
+
+        <h2>Bugungi vazifalar</h2>
+
+        <ul>
+            <li>📋 Diagnostikadan o'tish</li>
+            <li>🧩 Variativ topshiriqlar</li>
+            <li>📝 Refleksiya yozish</li>
+        </ul>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<script>
+function openLaboratory(){
+
+    window.location.href =
+    "laboratory/laboratory.html";
+
+}
+const API_URL =
+"https://script.google.com/macros/s/AKfycbwlCAwi9wvutzDIV0pUDrgyuuvwIzW_EmjFruRZ1mArWq7GkjSNmQAH9jS0bDj821UF/exec";
+
+const login =
+localStorage.getItem(
+    "eduvariant_login"
+);
+
+if(!login){
+
+    window.location.href =
+    "index.html";
+
+}
+
+document.getElementById(
+    "welcomeUser"
+).innerText =
+"Xush kelibsiz, " + login + "!";
+
+document.getElementById(
+    "loginCard"
+).innerText =
+login;
+
+async function loadResults(){
+
+    try{
+
+        const response =
+        await fetch(
+            API_URL +
+            "?action=results&login=" +
+            encodeURIComponent(login)
+        );
+
+        const data =
+        await response.json();
+
+        if(data.success){
+const vkiResponse =
+await fetch(
+    API_URL +
+    "?action=calculate_vki&login=" +
+    encodeURIComponent(login)
+);
+
+const vkiData =
+await vkiResponse.json();
+            document.getElementById(
+    "vkiCard"
+).innerText =
+vkiData.vki + "%";
+
+const expertResponse =
+await fetch(
+    API_URL +
+    "?action=expert_result&login=" +
+    encodeURIComponent(login)
+);
+
+const expertData =
+await expertResponse.json();
+
+if(expertData.success){
+
+    document.getElementById(
+        "expertCard"
+    ).innerText =
+    expertData.average;
+
+}
+            document.getElementById(
+                "motivatsionValue"
+            ).innerText =
+            data.motivatsion + "%";
+
+document.getElementById(
+    "motivatsionBar"
+).style.width =
+data.motivatsion + "%";
+            document.getElementById(
+                "kognitivValue"
+            ).innerText =
+            data.kognitiv + "%";
+
+document.getElementById(
+    "kognitivBar"
+).style.width =
+data.kognitiv + "%";
+            document.getElementById(
+                "operatsionValue"
+            ).innerText =
+            data.operatsion + "%";
+
+document.getElementById(
+    "operatsionBar"
+).style.width =
+data.operatsion + "%";
+            document.getElementById(
+                "refleksivValue"
+            ).innerText =
+            data.refleksiv + "%";
+document.getElementById(
+    "refleksivBar"
+).style.width =
+data.refleksiv + "%";
+
+        }
+
+    }catch(error){
+
+        console.error(error);
+
+    }
+
+}
+
+loadResults();
+
+loadLaboratory();
+
+function openDiagnostics(){
+
+    window.location.href =
+    "diagnostics/diagnostics.html";
+
+}
+async function loadLaboratory(){
+
+    try{
+
+        const response =
+        await fetch(
+            API_URL +
+            "?action=laboratory_result&login=" +
+            encodeURIComponent(login)
+        );
+
+        const data =
+        await response.json();
+
+        if(data.success){
+
+            document.getElementById(
+                "labCard"
+            ).innerText =
+            data.ball;
+
+        }
+
+    }catch(error){
+
+        console.error(error);
+
+    }
+
+}
+function logout(){
+
+    localStorage.removeItem(
+        "eduvariant_login"
+    );
+
+    window.location.href =
+    "index.html";
+
+}
+
+</script>
+
+</body>
+</html>

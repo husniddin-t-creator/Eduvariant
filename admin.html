@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Admin Login</title>
+
+<link rel="stylesheet"
+href="css/main.css">
+
+</head>
+<body>
+
+<div class="login-container">
+
+<h1>Admin Panel</h1>
+
+<input
+id="login"
+placeholder="Login">
+
+<input
+id="parol"
+type="password"
+placeholder="Parol">
+
+<button onclick="adminLogin()">
+Kirish
+</button>
+
+</div>
+
+<script>
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbwgTMbIlUbbvL8ozP2xhxiZGK-Oq4947lmJvbIGpq7Q3rs3L6puDwZmausARH9yJwnI/exec";
+
+async function adminLogin(){
+
+const login =
+document.getElementById(
+"login"
+).value;
+
+const parol =
+document.getElementById(
+"parol"
+).value;
+
+const response =
+await fetch(
+
+API_URL +
+
+"?action=admin_login" +
+
+"&login=" +
+encodeURIComponent(login) +
+
+"&parol=" +
+encodeURIComponent(parol)
+
+);
+
+const data =
+await response.json();
+
+if(data.success){
+
+localStorage.setItem(
+"eduvariant_admin",
+login
+);
+
+window.location.href =
+"admin_dashboard.html";
+
+}else{
+
+alert(
+"Login yoki parol noto'g'ri"
+);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

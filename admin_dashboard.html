@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet"
+href="css/main.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+<div class="sidebar">
+
+<h2>🎓 Admin</h2>
+
+<ul>
+
+<li>📊 Dashboard</li>
+
+<li onclick="logout()">
+🚪 Chiqish
+</li>
+
+</ul>
+
+</div>
+
+<div class="content">
+
+<div class="welcome-card">
+
+<h1>Admin Panel</h1>
+
+<p>
+Talabalar natijalari
+</p>
+
+</div>
+
+<div class="admin-stats">
+
+<div class="admin-card blue">
+    <div class="card-icon">👨‍🎓</div>
+    <div>
+        <p>Talabalar</p>
+        <h2 id="studentCount">0</h2>
+    </div>
+</div>
+
+<div class="admin-card green">
+    <div class="card-icon">📈</div>
+    <div>
+        <p>O'rtacha VKI</p>
+        <h2 id="avgVki">0%</h2>
+    </div>
+</div>
+
+<div class="admin-card orange">
+    <div class="card-icon">🏆</div>
+    <div>
+        <p>Eng yuqori VKI</p>
+        <h2 id="maxVki">0%</h2>
+    </div>
+</div>
+
+<div class="admin-card purple">
+    <div class="card-icon">🎯</div>
+    <div>
+        <p>Status</p>
+        <h2>Faol</h2>
+    </div>
+</div>
+
+</div>
+
+
+</div>
+
+<div class="progress-section">
+<div class="table-header">
+
+<h2>📋 Talabalar ro'yxati</h2>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Talaba qidirish..."
+onkeyup="searchStudent()">
+
+</div>
+<h2>Talabalar ro'yxati</h2>
+<table
+id="studentsTable"
+border="1"
+width="100%">
+
+<thead>
+
+<tr>
+
+<th>F.I.Sh</th>
+<th>Login</th>
+<th>Motiv</th>
+<th>Kogn</th>
+<th>Oper</th>
+<th>Refleks</th>
+<th>VKI</th>
+<th>PDF</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+<div class="chart-section">
+<div class="ranking-section">
+
+<h2>🏆 TOP 10 Talabalar</h2>
+
+<div id="topStudents">
+
+</div>
+
+</div>
+<h2>📊 VKI Statistikasi</h2>
+
+<canvas id="vkiChart"></canvas>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbwgTMbIlUbbvL8ozP2xhxiZGK-Oq4947lmJvbIGpq7Q3rs3L6puDwZmausARH9yJwnI/exec";
+function searchStudent(){
+
+let filter =
+document.getElementById(
+"searchInput"
+).value.toLowerCase();
+
+let rows =
+document.querySelectorAll(
+"#studentsTable tbody tr"
+);
+
+rows.forEach(row=>{
+
+let text =
+row.innerText.toLowerCase();
+
+row.style.display =
+text.includes(filter)
+? ""
+: "none";
+
+});
+
+}
+async function loadStudents(){
+
+const response =
+await fetch(
+API_URL +
+"?action=admin_students"
+);
+
+const data =
+await response.json();
+
+const tbody =
+document.querySelector(
+"#studentsTable tbody"
+);
+
+tbody.innerHTML = "";
+
+data.students.forEach(student=>{
+
+tbody.innerHTML += `
+
+<tr>
+
+<td>${student.fish}</td>
+<td>${student.login}</td>
+<td>${student.motivatsion}</td>
+<td>${student.kognitiv}</td>
+<td>${student.operatsion}</td>
+<td>${student.refleksiv}</td>
+
+<td>
+<span class="vki-badge">
+${student.vki}%
+</span>
+</td>
+
+<td>
+
+<button
+class="pdf-btn"
+onclick="window.open(
+
+'report.html?' +
+
+'fish=${student.fish}' +
+
+'&login=${student.login}' +
+
+'&motiv=${student.motivatsion}' +
+
+'&kogn=${student.kognitiv}' +
+
+'&oper=${student.operatsion}' +
+
+'&refl=${student.refleksiv}' +
+
+'&vki=${student.vki}'
+
+)">
+
+📄 PDF
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+async function loadStatistics(){
+
+const response =
+await fetch(
+API_URL +
+"?action=statistics"
+);
+
+const data =
+await response.json();
+
+document.getElementById(
+"studentCount"
+).innerText =
+data.students;
+
+document.getElementById(
+"avgVki"
+).innerText =
+data.avgVki + "%";
+
+document.getElementById(
+"maxVki"
+).innerText =
+data.maxVki + "%";
+
+}
+async function loadChart(){
+
+const response =
+await fetch(
+API_URL +
+"?action=admin_students"
+);
+
+const data =
+await response.json();
+
+const labels =
+data.students.map(
+s => s.login
+);
+
+const values =
+data.students.map(
+s => s.vki
+);
+
+new Chart(
+
+document.getElementById(
+"vkiChart"
+),
+
+{
+type:"bar",
+
+data:{
+labels:labels,
+
+datasets:[{
+
+label:"VKI",
+
+data:values,
+
+backgroundColor:[
+"#3b82f6",
+"#22c55e",
+"#f97316",
+"#a855f7",
+"#ec4899"
+],
+
+borderRadius:12,
+borderSkipped:false
+
+}]
+
+},
+
+options:{
+responsive:true,
+
+animation:{
+duration:2000
+},
+
+plugins:{
+legend:{
+display:false
+}
+},
+
+scales:{
+y:{
+beginAtZero:true,
+max:100
+}
+}
+}
+
+}
+
+);
+
+}
+async function loadTopStudents(){
+
+const response =
+await fetch(
+API_URL +
+"?action=top_students"
+);
+
+const data =
+await response.json();
+
+const container =
+document.getElementById(
+"topStudents"
+);
+
+container.innerHTML = "";
+
+data.students.forEach(
+(student,index)=>{
+
+let medal = "";
+
+if(index==0) medal="🥇";
+else if(index==1) medal="🥈";
+else if(index==2) medal="🥉";
+else medal=(index+1)+".";
+
+container.innerHTML += `
+
+<div class="rank-item">
+
+<div class="rank-name">
+${medal} ${student.login}
+</div>
+
+<div class="rank-vki">
+${student.vki}%
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+async function downloadPDF(
+fish,
+login,
+motiv,
+kogn,
+oper,
+refl,
+vki
+){
+
+const { jsPDF } = window.jspdf;
+
+const doc =
+new jsPDF();
+
+doc.setFontSize(18);
+doc.text(
+"EduVariant Hisoboti",
+20,
+20
+);
+
+doc.setFontSize(12);
+
+doc.text(
+"F.I.Sh: " + fish,
+20,
+40
+);
+
+doc.text(
+"Login: " + login,
+20,
+50
+);
+
+doc.text(
+"Motivatsion: " + motiv,
+20,
+70
+);
+
+doc.text(
+"Kognitiv: " + kogn,
+20,
+80
+);
+
+doc.text(
+"Operatsion: " + oper,
+20,
+90
+);
+
+doc.text(
+"Refleksiv: " + refl,
+20,
+100
+);
+
+doc.text(
+"VKI: " + vki + "%",
+20,
+120
+);
+
+doc.save(
+login + "_hisobot.pdf"
+);
+
+}
+function logout(){
+
+localStorage.removeItem(
+"eduvariant_admin"
+);
+
+window.location.href =
+"admin.html";
+
+}
+loadStudents();
+loadStatistics();
+loadChart();
+loadTopStudents();
+</script>
+
+</body>
+</html>

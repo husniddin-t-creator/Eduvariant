@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduVariant - Ro'yxatdan o'tish</title>
+
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div class="register-container">
+
+    <div class="logo">
+        🎓
+    </div>
+
+    <h1>EduVariant</h1>
+
+    <p class="tagline">
+        Talabalar ro'yxatdan o'tish oynasi
+    </p>
+
+ 
+<form id="registerForm">
+
+    <input type="text"
+           id="fish"
+           placeholder="F.I.Sh"
+           required>
+
+    <select id="jins" required>
+        <option value="">Jinsni tanlang</option>
+        <option>Erkak</option>
+        <option>Ayol</option>
+    </select>
+
+    <input type="number"
+           id="yosh"
+           placeholder="Yosh"
+           required>
+
+    <select id="universitet" required>
+        <option value="">Universitetni tanlang</option>
+        <option>Termiz iqtisodiyot va servis universiteti</option>
+        <option>Nizomiy nomidagi TDPU</option>
+        <option>Farg'ona davlat universiteti</option>
+    </select>
+
+    <input type="text"
+           id="fakultet"
+           placeholder="Fakultet"
+           required>
+
+    <input type="text"
+           id="yonalish"
+           placeholder="Yo'nalish"
+           required>
+
+    <select id="kurs" required>
+        <option value="">Kursni tanlang</option>
+        <option>1-kurs</option>
+        <option>2-kurs</option>
+        <option>3-kurs</option>
+        <option>4-kurs</option>
+    </select>
+
+    <input type="text"
+           id="guruh"
+           placeholder="Guruh"
+           required>
+
+    <input type="text"
+           id="telefon"
+           placeholder="Telefon raqam"
+           required>
+
+    <input type="text"
+           id="login"
+           placeholder="Login"
+           required>
+
+    <input type="password"
+           id="parol"
+           placeholder="Parol"
+           required>
+
+    <button type="submit">
+        Ro'yxatdan o'tish
+    </button>
+
+</form>
+
+
+
+    <a href="index.html" class="register-link">
+        Login sahifasiga qaytish
+    </a>
+
+</div>
+
+<script src="js/api.js"></script>
+
+<script>
+
+document
+.getElementById("registerForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const studentData = {
+
+        fish: document.getElementById("fish").value,
+        jins: document.getElementById("jins").value,
+        yosh: document.getElementById("yosh").value,
+        universitet: document.getElementById("universitet").value,
+        fakultet: document.getElementById("fakultet").value,
+        yonalish: document.getElementById("yonalish").value,
+        kurs: document.getElementById("kurs").value,
+        guruh: document.getElementById("guruh").value,
+        telefon: document.getElementById("telefon").value,
+        login: document.getElementById("login").value,
+        parol: document.getElementById("parol").value,
+
+        motivatsion: "",
+        kognitiv: "",
+        operatsion: "",
+        refleksiv: "",
+        vki: ""
+
+    };
+console.log(studentData);
+    const result =
+    await saveStudent(studentData);
+
+    if(result.success){
+localStorage.setItem(
+    "eduvariant_login",
+    document.getElementById("login").value
+);
+        
+alert("Ro'yxatdan o'tish muvaffaqiyatli!");
+
+        window.location.href =
+        "dashboard.html";
+
+    }else{
+
+        alert("Xatolik yuz berdi!");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+

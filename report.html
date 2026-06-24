@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduVariant Hisobot</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+.skills-box{
+margin-top:40px;
+}
+
+.skill{
+margin-bottom:15px;
+}
+
+.skill-title{
+display:flex;
+justify-content:space-between;
+font-weight:600;
+margin-bottom:5px;
+}
+
+.progress{
+height:12px;
+background:#e5e7eb;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress-fill{
+height:100%;
+background:linear-gradient(
+90deg,
+#2563eb,
+#60a5fa
+);
+border-radius:20px;
+}
+.qr-section{
+text-align:center;
+margin-top:10px;
+page-break-inside:auto;
+break-inside:auto;
+}
+
+.qr-box{
+padding:20px;
+background:#f8fafc;
+border-radius:15px;
+display:inline-block;
+}
+
+.qr-image{
+width:140px;
+height:140px;
+}
+
+#reportId{
+font-weight:bold;
+color:#1e4fa8;
+}
+body{
+margin:0;
+padding:30px;
+background:#f3f4f6;
+font-family:Arial,sans-serif;
+}
+
+.report{
+width:210mm;
+min-height:297mm;
+margin:auto;
+background:white;
+padding:15mm;
+box-sizing:border-box;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+.cover{
+text-align:center;
+}
+
+.university-logo{
+width:100px;
+display:block;
+margin:auto;
+}
+
+.university-name{
+font-size:26px;
+font-weight:800;
+color:#1e4fa8;
+margin-bottom:20px;
+line-height:1.2;
+}
+
+.report-title{
+font-size:20px;
+color:#1e4fa8;
+margin-bottom:15px;
+}
+
+.student-name{
+font-size:24px;
+font-weight:700;
+margin-bottom:25px;
+}
+
+.university-photo{
+width:100%;
+height:auto;
+display:block;
+border-radius:20px;
+margin-top:20px;
+object-fit:cover;
+}
+
+.year{
+font-size:24px;
+font-weight:700;
+color:#1e4fa8;
+margin-top:20px;
+}
+
+.section{
+margin-top:20px;
+}
+
+.section h3{
+color:#1e4fa8;
+margin-bottom:15px;
+}
+
+.info-table{
+width:100%;
+border-collapse:collapse;
+}
+
+.info-table td{
+border:1px solid #ddd;
+padding:12px;
+}
+
+.result-box{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.card{
+background:#f8fafc;
+padding:20px;
+border-radius:15px;
+text-align:center;
+}
+
+.card h4{
+margin:0;
+color:#666;
+}
+
+.card h2{
+margin-top:10px;
+color:#1e4fa8;
+}
+
+.chart-box{
+width:380px;
+height:380px;
+margin:auto;
+}
+
+.download-btn{
+display:block;
+margin:30px auto 0;
+padding:15px 25px;
+background:#1e4fa8;
+border:none;
+border-radius:10px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.download-btn:hover{
+opacity:.9;
+}
+
+.level-box{
+margin-top:20px;
+padding:25px;
+background:#eef5ff;
+border-radius:20px;
+text-align:center;
+border:2px solid #dbeafe;
+box-shadow:0 10px 25px rgba(30,79,168,.15);
+}
+padding:30px;
+border-radius:20px;
+text-align:center;
+color:white;
+box-shadow:
+0 10px 25px rgba(
+30,79,168,.3
+);
+
+}
+
+.level-title{
+
+font-size:18px;
+
+font-weight:600;
+
+opacity:.9;
+
+}
+
+.level-result{
+
+font-size:42px;
+
+font-weight:800;
+
+color:#1e4fa8;
+
+text-shadow:
+0 2px 4px rgba(0,0,0,.08);
+
+}
+@media print{
+
+body{
+background:white;
+padding:0;
+margin:0;
+}
+
+.download-btn{
+display:none;
+}
+
+.report{
+width:210mm;
+min-height:297mm;
+padding:10mm;
+margin:0;
+box-shadow:none;
+border:none;
+}
+
+.chart-box{
+max-width:500px;
+margin:auto;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="report" id="reportContent">
+
+<div class="cover">
+
+<img
+src="images/tisu_logo.png"
+class="university-logo">
+
+<h1 class="university-name">
+TERMIZ IQTISODIYOT VA SERVIS UNIVERSITETI
+</h1>
+
+<h2 class="report-title">
+VARIATIV KOMPETENTLIK INDIVIDUAL HISOBOTI
+</h2>
+
+<h3
+id="fish"
+class="student-name">
+</h3>
+
+<img
+src="images/tisu_building.jpg"
+class="university-photo">
+
+<p class="year">
+2026
+</p>
+
+</div>
+
+<div class="section">
+
+<h3>Talaba ma'lumotlari</h3>
+
+<table class="info-table">
+
+<tr>
+<td>F.I.Sh</td>
+<td id="fish2"></td>
+</tr>
+
+<tr>
+<td>Login</td>
+<td id="login"></td>
+</tr>
+
+</table>
+
+</div>
+<div class="section">
+
+<h3>Xulosa</h3>
+
+<p id="conclusion"></p>
+
+</div>
+
+<div class="section">
+
+<h3>Mas'ul shaxs</h3>
+
+<div style="margin-top:10px;">
+  ____________________________
+</div>
+
+<p style="margin-top:5px;">
+  Mas'ul shaxs imzosi
+</p>
+
+</div>
+<div class="section" style="margin-top:60px;">
+
+<h3>Natijalar</h3>
+
+<div class="result-box">
+
+<div class="card">
+<h4>Motivatsion</h4>
+<h2 id="motiv"></h2>
+</div>
+
+<div class="card">
+<h4>Kognitiv</h4>
+<h2 id="kogn"></h2>
+</div>
+
+<div class="card">
+<h4>Operatsion</h4>
+<h2 id="oper"></h2>
+</div>
+
+<div class="card">
+<h4>Refleksiv</h4>
+<h2 id="refl"></h2>
+</div>
+
+<div class="card">
+<h4>VKI</h4>
+<h2 id="vki"></h2>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h3>📊 Variativ kompetentlik tahlili</h3>
+
+<div class="skills-box">
+
+<div class="skill">
+<div class="skill-title">
+Motivatsion
+<span id="motivValue"></span>
+</div>
+
+<div class="progress">
+<div id="motivBar" class="progress-fill"></div>
+</div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+Kognitiv
+<span id="kognValue"></span>
+</div>
+
+<div class="progress">
+<div id="kognBar" class="progress-fill"></div>
+</div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+Operatsion
+<span id="operValue"></span>
+</div>
+
+<div class="progress">
+<div id="operBar" class="progress-fill"></div>
+</div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+Refleksiv
+<span id="reflValue"></span>
+</div>
+
+<div class="progress">
+<div id="reflBar" class="progress-fill"></div>
+</div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+VKI
+<span id="vkiValue"></span>
+</div>
+
+<div class="progress">
+<div id="vkiBar" class="progress-fill"></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="level-box">
+
+  <div class="level-title">
+    Variativ kompetentlik darajasi
+  </div>
+
+  <div id="levelResult"
+       class="level-result">
+  </div>
+
+  <hr>
+
+  <h3>Hisobotni tekshirish</h3>
+
+  <img id="qrCode"
+       class="qr-image">
+
+  <p>
+    Hisobot ID:
+    <span id="reportId"></span>
+  </p>
+
+</div>
+
+</div>
+<div
+</div>
+
+<button
+class="download-btn"
+onclick="downloadPDF()">
+
+📄 PDF yuklab olish
+
+</button>
+
+<script>
+
+const params =
+new URLSearchParams(
+window.location.search
+);
+
+const fish =
+params.get("fish") || "";
+
+const login =
+params.get("login") || "";
+
+const motiv =
+Number(params.get("motiv")) || 0;
+
+const kogn =
+Number(params.get("kogn")) || 0;
+
+const oper =
+Number(params.get("oper")) || 0;
+
+const refl =
+Number(params.get("refl")) || 0;
+
+const vki =
+Number(params.get("vki")) || 0;
+
+document.getElementById("fish").innerText = fish;
+document.getElementById("fish2").innerText = fish;
+document.getElementById("login").innerText = login;
+
+document.getElementById("motiv").innerText = motiv;
+document.getElementById("kogn").innerText = kogn;
+document.getElementById("oper").innerText = oper;
+document.getElementById("refl").innerText = refl;
+document.getElementById("vki").innerText = vki + "%";
+document.getElementById("motivValue").innerText = motiv;
+document.getElementById("kognValue").innerText = kogn;
+document.getElementById("operValue").innerText = oper;
+document.getElementById("reflValue").innerText = refl;
+document.getElementById("vkiValue").innerText = vki + "%";
+
+document.getElementById("motivBar").style.width = (motiv*10) + "%";
+document.getElementById("kognBar").style.width = (kogn*10) + "%";
+document.getElementById("operBar").style.width = (oper*10) + "%";
+document.getElementById("reflBar").style.width = (refl*10) + "%";
+document.getElementById("vkiBar").style.width = vki + "%";
+let conclusion = "";
+const reportUrl =
+"https://eduvariant.uz/report.html?login=" +
+login;
+const reportId =
+"EV-2026-" + login;
+
+document.getElementById("reportId").innerText =
+reportId;
+
+document.getElementById("qrCode").src =
+"https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
+encodeURIComponent(reportUrl);
+if(vki < 40){
+
+conclusion =
+"Talabaning variativ kompetentlik darajasi boshlang'ich bosqichda. Qo'shimcha amaliy mashg'ulotlar tavsiya etiladi.";
+
+}
+else if(vki < 70){
+
+conclusion =
+"Talabaning variativ kompetentligi o'rta darajada shakllangan.";
+
+}
+else{
+
+conclusion =
+"Talabaning variativ kompetentligi yuqori darajada rivojlangan.";
+
+}
+
+document.getElementById(
+"conclusion"
+).innerText =
+conclusion;
+
+let level = "Boshlang'ich";
+
+if(vki >= 70){
+level = "Yuqori";
+}
+else if(vki >= 40){
+level = "O'rta";
+}
+
+document.getElementById(
+"levelResult"
+).innerText = level;
+
+function downloadPDF(){
+
+const element =
+document.getElementById(
+"reportContent"
+);
+
+html2pdf()
+.set({
+
+margin:0,
+
+filename:
+"EduVariant_Hisobot.pdf",
+
+image:{
+type:'jpeg',
+quality:1
+},
+
+html2canvas:{
+scale:2,
+useCORS:true,
+scrollY:0
+},
+
+jsPDF:{
+unit:'mm',
+format:'a4',
+orientation:'portrait'
+}
+
+})
+.from(element)
+.save();
+
+}
+</script>
+
+</body>
+</html>

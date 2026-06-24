@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduVariant - Rivojlanish</title>
+
+<link rel="stylesheet" href="css/main.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+
+        <h2>🎓 EduVariant</h2>
+
+        <ul>
+
+            <li onclick="location.href='dashboard.html'">
+                🏠 Dashboard
+            </li>
+
+            <li onclick="location.href='profile.html'">
+                👤 Profil
+            </li>
+
+            <li onclick="logout()">
+                🚪 Chiqish
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="content">
+
+        <div class="welcome-card">
+
+            <h1>📈 Rivojlanish tahlili</h1>
+
+            <p>
+                Variativ kompetentlik indikatorlari
+            </p>
+
+        </div>
+
+        <div class="progress-section">
+
+            <canvas id="myChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbwlCAwi9wvutzDIV0pUDrgyuuvwIzW_EmjFruRZ1mArWq7GkjSNmQAH9jS0bDj821UF/exec";
+
+const login =
+localStorage.getItem(
+    "eduvariant_login"
+);
+
+if(!login){
+
+    window.location.href =
+    "index.html";
+
+}
+
+async function loadChart(){
+
+    try{
+
+        const response =
+        await fetch(
+            API_URL +
+            "?action=results&login=" +
+            encodeURIComponent(login)
+        );
+
+        const data =
+        await response.json();
+
+const expertResponse =
+await fetch(
+    API_URL +
+    "?action=expert_result&login=" +
+    encodeURIComponent(login)
+);
+
+const expertData =
+await expertResponse.json();
+
+let expertScore = 0;
+
+if(expertData.success){
+
+    expertScore =
+    expertData.average;
+
+}
+        new Chart(
+            document.getElementById("myChart"),
+            {
+                type:"radar",
+
+                data:{
+                    labels:[
+
+    "Motivatsion",
+    "Kognitiv",
+    "Operatsion",
+    "Refleksiv",
+    "Ekspert",
+    "VKI"
+
+],
+
+                    datasets:[{
+                        label:"Variativ kompetentlik",
+
+                       data:[
+
+    data.motivatsion,
+    data.kognitiv,
+    data.operatsion,
+    data.refleksiv,
+    expertScore,
+    data.vki
+
+],
+
+                        fill:true,
+                        backgroundColor:"rgba(37,99,235,0.2)",
+                        borderColor:"#2563eb",
+                        borderWidth:3,
+                        pointBackgroundColor:"#2563eb",
+                        pointBorderColor:"#ffffff",
+                        pointRadius:6,
+                        pointHoverRadius:8
+                    }]
+                },
+
+                options:{
+                    responsive:true,
+
+                    plugins:{
+                        legend:{
+                            labels:{
+                                font:{
+                                    size:16
+                                }
+                            }
+                        }
+                    },
+
+                    scales:{
+                        r:{
+                            min:0,
+                            max:100,
+
+                            ticks:{
+                                stepSize:20
+                            },
+
+                            pointLabels:{
+                                font:{
+                                    size:14
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        );
+
+    }catch(error){
+
+        console.error(error);
+
+    }
+
+}
+
+loadChart();
+
+function logout(){
+
+    localStorage.removeItem(
+        "eduvariant_login"
+    );
+
+    window.location.href =
+    "index.html";
+
+}
+
+</script>
+
+</body>
+</html>
